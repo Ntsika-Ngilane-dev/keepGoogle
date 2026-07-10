@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KeepClone AI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Google Keep-inspired</p>
+          <h1>KeepClone AI</h1>
+          <p class="subtext">Capture ideas, spin up smart prompts, and let the workspace guide your next move.</p>
+        </div>
+        <div class="topbar-badge">🤖 Copilot ready</div>
+      </header>
+
+      <main class="main-content">
+        <section class="composer-panel" aria-labelledby="composer-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Create</p>
+              <h2 id="composer-title">New note</h2>
+            </div>
+            <button id="ai-suggest-btn" class="ghost-btn" type="button" data-tooltip="Generate an AI-style note prompt">
+              ✨ AI Spark
+            </button>
+          </div>
+
+          <div class="ai-toolbar" aria-label="AI helpers">
+            <button class="ai-btn" type="button" data-ai-action="launch">🚀 Launch plan</button>
+            <button class="ai-btn" type="button" data-ai-action="focus">🎯 Focus sprint</button>
+            <button class="ai-btn" type="button" data-ai-action="brainstorm">💡 Brainstorm</button>
+            <button class="ai-btn" type="button" data-ai-action="checklist">📝 Checklist</button>
+            <button class="ai-btn" type="button" data-ai-action="next-step">⚡ Next step</button>
+          </div>
+
+          <form id="note-form" class="note-form">
+            <input id="note-title" name="title" type="text" maxlength="60" placeholder="Title" required />
+            <textarea id="note-content" name="content" rows="6" placeholder="Write something useful or inspiring..." required></textarea>
+
+            <div class="form-actions">
+              <label class="color-picker" for="note-color">
+                <span>Accent</span>
+                <input id="note-color" name="color" type="color" value="#FFE082" />
+              </label>
+              <button class="primary-btn" type="submit">Add note</button>
+            </div>
+          </form>
+
+          <div id="ai-status" class="ai-status">Smart tools are ready. Pick a prompt and start shaping your next idea.</div>
+        </section>
+
+        <section class="insights-panel" aria-labelledby="insights-title">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">AI insights</p>
+              <h2 id="insights-title">Copilot pulse</h2>
+            </div>
+          </div>
+          <div class="insight-grid">
+            <div class="insight-card">
+              <h3>Recommended action</h3>
+              <p id="insight-summary">Your board is ready. Start with a prompt and let the ideas flow.</p>
+            </div>
+            <div class="insight-card">
+              <h3>Suggested prompts</h3>
+              <div id="prompt-pills" class="prompt-pills"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="notes-panel" aria-labelledby="notes-title">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Live board</p>
+              <h2 id="notes-title">Notes</h2>
+            </div>
+            <span id="note-count" class="pill">0 active</span>
+          </div>
+          <div id="notes-container" class="notes-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="archive-panel" aria-labelledby="archive-title">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Archive</p>
+              <h2 id="archive-title">Archived</h2>
+            </div>
+          </div>
+          <div id="archive-container" class="notes-grid" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <div id="note-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-content">
+        <button id="modal-close" class="modal-close" type="button" aria-label="Close note preview">×</button>
+        <h3 id="modal-title"></h3>
+        <p id="modal-body"></p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
